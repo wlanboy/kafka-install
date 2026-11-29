@@ -39,7 +39,7 @@ verwenden.
 
 ## Installation
 
-ZooKeeper muss zuerst installiert werden: `install-kafka.yml` berechnet den
+ZooKeeper muss zuerst installiert werden, denn `install-kafka.yml` berechnet den
 `zookeeper.connect`-String aus der `[zookeeper]`-Inventory-Gruppe (die Gruppe muss
 befüllt sein, ZooKeeper selbst muss zum Start von Kafka aber bereits laufen).
 
@@ -55,7 +55,7 @@ Beide Playbooks laufen mit `serial: 1` und `any_errors_fatal: true`. Bricht ein 
 beim Health-Check (Warten auf den Client-/Listener-Port) ab, werden keine weiteren
 Hosts angefasst.
 
-Erneutes Ausführen ist idempotent: Archiv-Download/-Entpacken, Config-Rendering und
+Erneutes Ausführen ist idempotent. Archiv-Download/-Entpacken, Config-Rendering und
 Unit-Datei laufen bei jedem Durchlauf, der Service wird aber nur neu gestartet
 (`notify`-Handler), wenn sich tatsächlich etwas geändert hat.
 
@@ -118,6 +118,16 @@ Unit-Datei laufen bei jedem Durchlauf, der Service wird aber nur neu gestartet
 Broker-/Node-IDs werden nicht in `group_vars`, sondern direkt als Host-Variable
 in `inventory/<env>/hosts.ini` gepflegt (siehe dort), da sie pro Host eindeutig sein
 müssen.
+
+Weitere Beschreibungen:
+
+- [inventory/inventory.md](inventory/inventory.md) beschreibt die Stufen `prod`, `atu`, `test` und `entw`,
+  ihre Gruppen und Variablen und wie man eine neue Stufe oder einen Host ergänzt.
+- [templates/kafka/kafka.md](templates/kafka/kafka.md) erklärt die Kafka-Templates und jede Einstellung in
+  `server.properties`, `kafka_server_jaas.conf` und `kafka.service`.
+- [templates/zookeeper/zookeeper.md](templates/zookeeper/zookeeper.md) erklärt die ZooKeeper-Templates und
+  jede Einstellung in `zoo.cfg`, `zookeeper_jaas.conf`, `myid` und `zookeeper.service`.
+- [vault.md](vault.md) beschreibt, wie die Passwörter mit `ansible-vault` verschlüsselt werden.
 
 ## Bedienung (systemctl --user)
 
